@@ -1,6 +1,7 @@
 import { Heart, MessageCircle, Repeat2, Trash2 } from "lucide-react";
 import { useState, useEffect } from "react";
 import CommentSection from "./CommentSection";
+import { useNavigate } from "react-router-dom";
 
 export default function TweetCard({
     content,
@@ -24,7 +25,7 @@ export default function TweetCard({
     const [liked, setLiked] = useState(false);
     const [retweeted, setRetweeted] = useState(false);
     const [retweetId, setRetweetId] = useState(null);
-
+    const navigate = useNavigate();
     useEffect(() => {
         if (!user) return;
         const fetchCommentCount = async () => {
@@ -201,11 +202,11 @@ export default function TweetCard({
 
     return (
         <div className="w-full max-w-2xl mx-auto mt-6 bg-blue-50 dark:bg-gray-800 rounded-2xl shadow-md hover:shadow-xl transition duration-300">
-            <div className="p-4 sm:p-6 flex space-x-4">
+            <div onClick={() => navigate("/profile")} className="p-4 sm:p-6 flex space-x-4">
                 <img
                     src={`https://api.dicebear.com/8.x/initials/svg?seed=${firstName}+${lastName}`}
                     alt={userName}
-                    className="w-12 h-12 sm:w-14 sm:h-14 rounded-full border-2 border-blue-900 object-cover"
+                    className="cursor-pointer w-12 h-12 sm:w-14 sm:h-14 rounded-full border-2 border-blue-900 object-cover"
                 />
                 <div className="flex-1">
                     <div className="flex justify-between items-center">

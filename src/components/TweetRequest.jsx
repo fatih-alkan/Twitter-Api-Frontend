@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-
+import { useNavigate } from "react-router-dom";
 export default function TweetRequest({ onTweet }) {
   const [content, setContent] = useState("");
   const [loading, setLoading] = useState(false);
-
+  const navigate = useNavigate();
   const handleSubmit = async (e) => {
     e.preventDefault();
     const user = JSON.parse(localStorage.getItem("user"));
@@ -49,11 +49,12 @@ export default function TweetRequest({ onTweet }) {
       <div className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700 p-4">
         <form className="flex space-x-3" onSubmit={handleSubmit}>
           <img
+            onClick={() => navigate("/profile")}
             src={`https://api.dicebear.com/8.x/initials/svg?seed=${
               JSON.parse(localStorage.getItem("user"))?.firstName || "U"
             }+${JSON.parse(localStorage.getItem("user"))?.lastName || "S"}`}
             alt="User"
-            className="w-10 h-10 rounded-full object-cover border-2 border-blue-900"
+            className="cursor-pointer w-10 h-10 rounded-full object-cover border-2 border-blue-900"
           />
           <div className="flex-1">
             <textarea
